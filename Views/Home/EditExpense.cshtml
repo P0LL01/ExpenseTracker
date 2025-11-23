@@ -1,0 +1,92 @@
+@*this program is used to make the EditExpenseForm and it's labels.
+      the user fills up the form for each of his/her's new expenses and
+      then saves the new expense, which is later saved in the form's 
+      database. The user can cancel this form at any time, and the 
+      expense will be deleted with any data being included. After saving
+      the user is being directed to the User Expenses page. *@
+
+@{
+    ViewData["Title"] = "Create / Edit Expense";
+}
+
+@* Defines that this view expects an 'Expense' object as its model *@
+@model ExpenseTracker.Models.Expense
+
+@* Link used to enable icons *@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+@* Aligns the rows for the different filling brackets 
+   Start of Boostraps Grid Systems *@
+<div class="container mt-5">
+
+    @* Rounds up the corners of the brackets, the brackets look better this way *@
+    <div class="row align-items-center shadow-lg p-4 mb-5 bg-white rounded">
+
+        <div class="col-md-6 col-sm-12 p-4"> @* Splits the screen in half (6/12) *@
+            <h1 class="display-5 mb-4 text-primary">
+                <i class="bi bi-wallet2"></i> Add Expense
+                <div asp-validation-summary="All" class="text-danger"></div>
+            </h1>
+
+            <form asp-action="EditExpenseForm" asp-controller="Home">
+
+                @* This field stored the registry's ID, so that when a change is made
+                   the database knows what ID to update. *@
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label fw-bold">Title</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-tag-fill text-secondary"></i></span>
+                        <input asp-for="Title" class="form-control" placeholder="e.g. Supermarket" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Amount" class="form-label fw-bold">Amount</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i
+                                class="bi bi-currency-dollar text-success"></i></span>
+                        <input asp-for="Amount" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Category" class="form-label fw-bold">Category</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-list-ul text-secondary"></i></span>
+                        <input asp-for="Category" class="form-control" placeholder="e.g. Food, Transport" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Date" class="form-label fw-bold">Date</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-calendar-event text-primary"></i></span>
+                        <input asp-for="Date" type="date" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button class="btn btn-primary btn-lg" type="submit">
+                        <i class="bi bi-save"></i> Save Expense
+                    </button>
+                    <a asp-action="Expenses" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-6 d-none d-md-block text-center">
+            @*  ~Photo choice No.1~
+                https://img.freepik.com/free-vector/saving-money-concept-illustration_114360-1157.jpg?w=740*@
+            
+            @* ~Photo choice No.2~ *@
+            <img src="~/images/undraw_finance_m6vw.svg" 
+            class="img-fluid rounded" 
+            style="max-height: 500px;"
+            alt="Finance Illustration" />
+            
+        </div>
+
+    </div>
+</div>

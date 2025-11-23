@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "My Expenses";
+    var totalExpense = Model.Sum(x => x.Amount);
+}
+
+@model IEnumerable<ExpenseTracker.Models.Expense>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+    .btn-animated {
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .btn-animated:hover {
+        transform: translateY(-5px); /* Σηκώνεται προς τα πάνω */
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* Μεγαλώνει η σκιά */
+    }
+</style>
+
+<div class="container mt-5">
+    
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h1 class="display-6 text-primary">
+                <i class="bi bi-receipt-cutoff"></i> All Expenses
+            </h1>
+            <p class="text-muted">List of all saved records in database</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="card bg-primary text-white d-inline-block p-3 shadow">
+                <h5 class="m-0">Total Spent</h5>
+                <h2 class="m-0 fw-bold">@totalExpense.ToString("C")</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <a asp-action="EditExpense" class="btn btn-success btn-lg shadow-sm btn-animated">
+            <i class="bi bi-plus-circle"></i> Add New Expense
+        </a>
+    </div>
+
+    @if (Model.Any()) 
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <table class="table table-hover table-striped m-0 align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="py-3 ps-4">Id</th>
+                            <th class="py-3">User ID</th>
+                            <th class="py-3">Date</th>
+                            <th class="py-3">Title</th>
+                            <th class="py-3">Category</th>
+                            <th class="py-3 text-end pe-4">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-muted">#@item.Id</td>
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        <i class="bi bi-person"></i> @item.UserId
+                                    </span>
+                                </td>
+                                <td>@item.Date.ToShortDateString()</td>
+                                <td class="fw-bold">@item.Title</td>
+                                <td>
+                                    <span class="badge bg-secondary rounded-pill">
+                                        @item.Category
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4 text-danger fw-bold">
+                                    - @item.Amount.ToString("C")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center mt-5">
+            <div class="mb-3">
+                <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+            </div>
+            <h3 class="text-muted">No expenses found yet!</h3>
+        </div>
+    }
+</div>

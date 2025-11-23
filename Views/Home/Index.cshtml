@@ -1,0 +1,132 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    /* Hero Section: Η μεγάλη εικόνα στην αρχή */
+    .hero-section {
+        /* Φορτώνει μια εικόνα από το Unsplash (δωρεάν) */
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                    url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 150px 0;
+        margin-top: -20px; /* Για να κολλήσει στο μενού */
+        border-radius: 0 0 50px 50px; /* Στρογγύλεμα στο κάτω μέρος */
+    }
+
+    /* Animation για τα ΚΟΥΜΠΙΑ */
+    .btn-animated {
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .btn-animated:hover {
+        transform: translateY(-5px); /* Σηκώνεται προς τα πάνω */
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* Μεγαλώνει η σκιά */
+    }
+
+    /* Animation για τις ΚΑΡΤΕΣ */
+    .feature-card {
+        transition: all 0.3s ease;
+        border: none;
+        cursor: default;
+    }
+
+    .feature-card:hover {
+        transform: scale(1.05); /* Μεγεθύνεται λίγο */
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        z-index: 2;
+    }
+    
+    .icon-box {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: #f8f9fa;
+        transition: background-color 0.3s;
+    }
+
+    .feature-card:hover .icon-box {
+        background-color: #4f83b8; 
+    }
+</style>
+
+<div class="container-fluid hero-section text-center mb-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">Manage Your Expenses Smartly</h1>
+        <p class="lead mb-5 fs-4" style="opacity: 0.9;">
+            Take control of your financial future. Track every euro, <br> 
+            analyze your habits, and reach your saving goals effortlessly.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a asp-controller="Home" asp-action="EditExpense" class="btn btn-primary btn-lg btn-animated px-5 py-3 rounded-pill fw-bold">
+                <i class="bi bi-plus-circle me-2"></i> Start Tracking
+            </a>
+            <a asp-controller="Home" asp-action="Expenses" class="btn btn-outline-light btn-lg btn-animated px-5 py-3 rounded-pill fw-bold">
+                View My History
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row text-center mb-5">
+        <div class="col">
+            <h2 class="fw-bold text-secondary">Why Choose ExpenseTracker?</h2>
+            <p class="text-muted">Simple tools to make your wallet happy.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 feature-card shadow-sm p-4">
+                <div class="card-body">
+                    <div class="icon-box mb-4">
+                        <i class="bi bi-currency-exchange text-success fs-1"></i>
+                    </div>
+                    <h4 class="card-title fw-bold">Instant Logging</h4>
+                    <p class="card-text text-muted">
+                        Add expenses on the go. Categorize them instantly and keep your data organized without the hassle.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 feature-card shadow-sm p-4">
+                <div class="card-body">
+                    <div class="icon-box mb-4">
+                        <i class="bi bi-graph-up text-primary fs-1"></i>
+                    </div>
+                    <h4 class="card-title fw-bold">Clear Overview</h4>
+                    <p class="card-text text-muted">
+                        See where your money goes with our clean and detailed expense history tables.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 feature-card shadow-sm p-4">
+                <div class="card-body">
+                    <div class="icon-box mb-4">
+                        <i class="bi bi-shield-check text-warning fs-1"></i>
+                    </div>
+                    <h4 class="card-title fw-bold">Secure & Private</h4>
+                    <p class="card-text text-muted">
+                        Your data is yours. We use secure databases to ensure your financial information stays private.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="my-5 py-4"></div>
+</div>
