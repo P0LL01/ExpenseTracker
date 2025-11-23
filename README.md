@@ -1,6 +1,6 @@
 # 💰 ExpenseTracker
 
-![Dashboard Screenshot](wwwroot/images/screenshot.png)
+![Dashboard Screenshot](wwwroot/images/screenshot.PNG)
 
 A modern, responsive web application built with **ASP.NET Core MVC** to help users track their daily expenses, manage categories, and visualize their spending habits.
 
@@ -108,3 +108,25 @@ To run the MySQL database in a container exactly as this project expects, run th
 
 ```bash
 docker run --name mysql-expensetracker -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=ExpenseTracker -p 3306:3306 -d mysql:latest
+
+User: root
+
+Password: root
+
+Port: 3306
+
+Database Name: ExpenseTracker
+
+🗺 Future Roadmap
+[ ] User Authentication: Login and Register system (Identity).
+
+[ ] Per-User Data: Ensure users only see their own expenses.
+
+[ ] Charts & Graphs: Visual breakdown of spending by category.
+
+[ ] Export Options: Export data to PDF or Excel.
+
+📝 License
+This project is open-source and available under the MIT License.
+
+Copyright © 2025 ExpenseTracker. Assets and illustrations provided by unDraw.
