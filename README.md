@@ -119,7 +119,7 @@ Port: 3306
 
 Database Name: ExpenseTracker
 
-🗺 Future Roadmap
+## 🗺 Future Roadmap
 [ ] User Authentication: Login and Register system (Identity).
 
 [ ] Per-User Data: Ensure users only see their own expenses.
@@ -128,7 +128,7 @@ Database Name: ExpenseTracker
 
 [ ] Export Options: Export data to PDF or Excel.
 
-📝 License
+## 📝 License
 This project is open-source and available under the MIT License.
 
 Copyright © 2025 ExpenseTracker. Assets and illustrations provided by unDraw.
