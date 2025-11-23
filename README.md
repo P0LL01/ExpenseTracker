@@ -109,6 +109,8 @@ To run the MySQL database in a container exactly as this project expects, run th
 ```bash
 docker run --name mysql-expensetracker -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=ExpenseTracker -p 3306:3306 -d mysql:latest
 
+```
+
 User: root
 
 Password: root
