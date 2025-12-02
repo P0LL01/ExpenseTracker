@@ -1,0 +1,15 @@
+ngrok - > for local hosting
+
+for git
+-git add .
+-git commit -m "text"
+-git push -f origin main (for main branch)
+
+anoigw workbench kai kanw refresh
+
+
+anoigw docker kai trexw thn entolh
+-docker start mysql-expensetracker
+
+
+dotnet ef database update

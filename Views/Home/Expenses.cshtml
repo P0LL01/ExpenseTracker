@@ -14,37 +14,69 @@
     }
     
     .btn-animated:hover {
-        transform: translateY(-5px); /* Σηκώνεται προς τα πάνω */
-        box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* Μεγαλώνει η σκιά */
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .chart-container-box {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 15px;
+        padding: 15px; /* Λίγο περισσότερο padding */
+        transition: all 0.3s ease;
+    }
+    .chart-container-box:hover {
+        border-color: #b0b3b8;
+        background-color: #fff;
     }
 </style>
 
 <div class="container mt-5">
     
     <div class="row mb-4 align-items-center">
-        <div class="col-md-6">
-            <h1 class="display-6 text-primary">
-                <i class="bi bi-receipt-cutoff"></i> All Expenses
+        
+        <div class="col-md-3">
+            <h1 class="display-6 text-primary mb-0">
+                <i class="bi bi-receipt-cutoff"></i> Expenses
             </h1>
-            <p class="text-muted">List of all saved records in database</p>
+            <p class="text-muted mb-4">Saved records</p>
+            
+            <div class="mb-2">
+                <a asp-action="EditExpense" class="btn btn-success shadow-sm btn-animated w-100">
+                    <i class="bi bi-plus-circle"></i> Add New Expense
+                </a>
+            </div>
+            
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search...">
+            </div>
         </div>
-        <div class="col-md-6 text-md-end">
-            <div class="card bg-primary text-white d-inline-block p-3 shadow">
-                <h5 class="m-0">Total Spent</h5>
+
+        <div class="col-md-6 d-flex justify-content-center my-3 my-md-0">
+            <div class="chart-container-box text-center w-75"> <h6 class="text-primary fw-bold mb-2">
+                    <i class="bi bi-pie-chart-fill"></i> Spending Analysis
+                </h6>
+                
+                <div style="height: 160px; width: 100%;">
+                    <canvas id="expensesChart"></canvas>
+                </div>
+
+                
+            </div>
+        </div>
+
+        <div class="col-md-3 text-md-end">
+            <div class="card bg-primary text-white d-inline-block p-3 shadow btn-animated w-100 text-center">
+                <h5 class="m-0 opacity-75">Total Spent</h5>
                 <h2 class="m-0 fw-bold">@totalExpense.ToString("C")</h2>
             </div>
         </div>
     </div>
 
-    <div class="mb-4">
-        <a asp-action="EditExpense" class="btn btn-success btn-lg shadow-sm btn-animated">
-            <i class="bi bi-plus-circle"></i> Add New Expense
-        </a>
-    </div>
-
     @if (Model.Any()) 
     {
-        <div class="card shadow-sm border-0">
+        <div class="card shadow-sm border-0 mt-4">
             <div class="card-body p-0">
                 <table class="table table-hover table-striped m-0 align-middle">
                     <thead class="bg-light">
@@ -75,7 +107,7 @@
                                     </span>
                                 </td>
                                 <td class="text-end pe-4 text-danger fw-bold">
-                                    - @item.Amount.ToString("C")
+                                    @item.Amount.ToString("C")
                                 </td>
                             </tr>
                         }
@@ -94,3 +126,76 @@
         </div>
     }
 </div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // --- SEARCH SCRIPT ---
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            var searchValue = this.value.toLowerCase();
+            var tableRows = document.querySelectorAll('tbody tr');
+            tableRows.forEach(function(row) {
+                row.style.display = row.textContent.toLowerCase().includes(searchValue) ? '' : 'none';
+            });
+        });
+
+        // --- CHART SCRIPT ---
+        var rawData = @Html.Raw(Json.Serialize(Model.Select(x => new { category = x.Category, amount = x.Amount })));
+
+        if (rawData && rawData.length > 0) {
+            var categoryTotals = {};
+            rawData.forEach(item => {
+                if (categoryTotals[item.category]) {
+                    categoryTotals[item.category] += item.amount;
+                } else {
+                    categoryTotals[item.category] = item.amount;
+                }
+            });
+
+            var labels = Object.keys(categoryTotals);
+            var data = Object.values(categoryTotals);
+
+            var ctx = document.getElementById('expensesChart').getContext('2d');
+            var myChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: [
+                            '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b',
+                            '#858796', '#5a5c69', '#f8f9fc'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            display: false 
+                        },
+                        tooltip: {
+                            enabled: true,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%' // Λίγο μικρότερη τρύπα για να φαίνεται πιο γεμάτο
+                }
+            });
+        }
+    </script>
+}

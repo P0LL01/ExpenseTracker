@@ -1,20 +1,20 @@
 ﻿using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using ExpenseTracker.Models;
-using ExpenseTracker.Data; // <--- 1. IMPORT THIS
+using ExpenseTracker.Data; 
 
 namespace ExpenseTracker.Controllers;
 
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
-    private readonly ExpenseDbContext _context; // <--- 2. ADD THIS FIELD
+    private readonly ExpenseDbContext _context; 
 
-    // 3. UPDATE THE CONSTRUCTOR TO ACCEPT THE CONTEXT
+    
     public HomeController(ILogger<HomeController> logger, ExpenseDbContext context)
     {
         _logger = logger;
-        _context = context; // <--- ASSIGN IT HERE
+        _context = context; 
     }
 
     public IActionResult Index()
