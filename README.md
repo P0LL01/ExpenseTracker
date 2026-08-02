@@ -1,6 +1,6 @@
 # 💰 ExpenseTracker
 
-![Dashboard Screenshot](wwwroot/images/screenshot.PNG)
+![Dashboard Screenshot](wwwroot/images/Home_Page.png)
 
 A modern, responsive web application built with **ASP.NET Core MVC** to help users track their daily expenses, manage categories, and visualize their spending habits.
 
