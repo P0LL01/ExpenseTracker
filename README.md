@@ -85,7 +85,7 @@ For developers exploring the code, here is how the solution is organized:
     Open `appsettings.json` and ensure the connection string matches your database credentials:
     ```json
     "ConnectionStrings": {
-      "DefaultConnection": "server=localhost;port=3306;user=root;password=root;database=ExpenseTracker;"
+      "DefaultConnection": "server=localhost;port=3306;user=YOUR_USER;password=YOUR_PASSWORD;database=ExpenseTracker;"
     }
     ```
 
